@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator with History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .calculator {
+            background: #ffffff;
+            padding: 25px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        button {
+            background: rgb(135, 206, 235);
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .history {
+            margin-top: 20px;
+        }
+
+        .history h3 {
+            margin-bottom: 10px;
+        }
+
+        .history ul {
+            padding-left: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .clear-btn {
+            background: #ff6b6b;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Calculator</h2>
+
+    <form method="post">
+        <input type="number" step="any" name="num1" placeholder="First number" required>
+        <input type="number" step="any" name="num2" placeholder="Second number" required>
+
+        <select name="operation">
+            <option value="add">Add (+)</option>
+            <option value="sub">Subtract (-)</option>
+            <option value="mul">Multiply (*)</option>
+            <option value="div">Divide (/)</option>
+        </select>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result is not none %}
+        <div class="result">Result: {{ result }}</div>
+    {% endif %}
+
+    <div class="history">
+        <h3>History</h3>
+
+        {% if history %}
+            <ul>
+                {% for item in history %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            <a href="/clear">
+                <button class="clear-btn">Clear History</button>
+            </a>
+        {% else %}
+            <p>No history yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
